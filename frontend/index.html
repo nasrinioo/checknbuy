@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CheckNBuy — Dealer Evaluation</title>
+    <style>
+      :root {
+        font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+        color: #1a1a1a;
+        background: #eef2f7;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        padding: 2rem 1rem;
+        box-sizing: border-box;
+      }
+      .card {
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 8px 28px rgba(15, 23, 42, 0.1);
+        max-width: 540px;
+        width: 100%;
+        padding: 1.75rem 2rem;
+      }
+      h1 {
+        margin: 0 0 0.25rem;
+        font-size: 1.55rem;
+        letter-spacing: -0.02em;
+      }
+      .subtitle {
+        color: #64748b;
+        font-size: 0.92rem;
+        margin: 0 0 1.5rem;
+      }
+      label {
+        display: block;
+        font-weight: 600;
+        font-size: 0.82rem;
+        margin-bottom: 0.4rem;
+        color: #334155;
+      }
+      select,
+      button {
+        font: inherit;
+      }
+      select {
+        width: 100%;
+        padding: 0.65rem 0.8rem;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        background: #fff;
+        margin-bottom: 1.2rem;
+      }
+      button {
+        width: 100%;
+        padding: 0.7rem 1rem;
+        border: none;
+        border-radius: 8px;
+        background: #2563eb;
+        color: #fff;
+        font-weight: 600;
+        cursor: pointer;
+        margin-bottom: 1rem;
+      }
+      button:hover {
+        background: #1d4ed8;
+      }
+      button:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+      .dealers-list {
+        list-style: none;
+        margin: 0 0 1rem;
+        padding: 0;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        overflow: hidden;
+      }
+      .dealers-list li {
+        padding: 0.7rem 0.9rem;
+        border-bottom: 1px solid #e2e8f0;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.75rem;
+      }
+      .dealers-list li:last-child {
+        border-bottom: none;
+      }
+      .dealers-list li:hover {
+        background: #f1f5f9;
+      }
+      .dealers-list li.selected {
+        background: #dbeafe;
+        outline: 1px solid #93c5fd;
+      }
+      .dealer-name {
+        font-weight: 500;
+      }
+      .dealer-price {
+        color: #64748b;
+        font-variant-numeric: tabular-nums;
+      }
+      .all-prices {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 0.9rem 1rem;
+        font-size: 0.9rem;
+      }
+      .all-prices.hidden {
+        display: none;
+      }
+      .all-prices table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      .all-prices th,
+      .all-prices td {
+        text-align: left;
+        padding: 0.45rem 0.3rem;
+      }
+      .all-prices th {
+        color: #64748b;
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      .price-highlight {
+        margin-top: 0.5rem;
+        padding: 0.85rem 1rem;
+        background: #ecfdf5;
+        border: 1px solid #6ee7b7;
+        border-radius: 8px;
+        font-size: 0.95rem;
+      }
+      .price-highlight.empty {
+        background: #f8fafc;
+        border-color: #e2e8f0;
+        color: #64748b;
+      }
+      .status {
+        font-size: 0.86rem;
+        color: #b45309;
+        margin-bottom: 0.85rem;
+        min-height: 1.25em;
+      }
+      .hidden-section {
+        display: none;
+      }
+      .badge {
+        display: inline-block;
+        font-size: 0.65rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: #2563eb;
+        background: #eff6ff;
+        padding: 0.2rem 0.45rem;
+        border-radius: 4px;
+        margin-left: 0.35rem;
+        vertical-align: middle;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <h1>CheckNBuy <span class="badge">Local</span></h1>
+      <p class="subtitle">Microservices demo — product catalog + dealer pricing</p>
+
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+
+      <label for="product-select">Product</label>
+      <select id="product-select" disabled aria-label="Choose a product">
+        <option value="">Loading products…</option>
+      </select>
+
+      <div id="dealers-section" class="hidden-section">
+        <label id="dealers-label">Dealers — select one</label>
+        <ul
+          id="dealers-list"
+          class="dealers-list"
+          role="listbox"
+          aria-labelledby="dealers-label"
+        ></ul>
+
+        <div id="selected-price" class="price-highlight empty">
+          Select a dealer to see their price.
+        </div>
+
+        <button type="button" id="show-all-btn" disabled>
+          Show All Dealers Prices
+        </button>
+
+        <div id="all-prices" class="all-prices hidden" aria-live="polite"></div>
+      </div>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
